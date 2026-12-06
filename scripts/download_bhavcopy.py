@@ -151,8 +151,9 @@ def standardize_bhavcopy(frame: pd.DataFrame, underlying: str,
     if mapped["underlying"] is None:
         out["underlying"] = underlying
     out["underlying"] = out.underlying.fillna(underlying).astype(str).str.upper()
-    out["timestamp"] = pd.to_datetime(out.timestamp, errors="coerce", dayfirst=True, format="mixed").dt.strftime("%Y-%m-%d")
-    out["expiry"] = pd.to_datetime(out.expiry, errors="coerce", dayfirst=True, format="mixed").dt.strftime("%Y-%m-%d")
+    # ISO dates are year-first; dayfirst=True silently turns 2024-01-02 into 2024-02-01.
+    out["timestamp"] = pd.to_datetime(out.timestamp, errors="coerce", format="mixed").dt.strftime("%Y-%m-%d")
+    out["expiry"] = pd.to_datetime(out.expiry, errors="coerce", format="mixed").dt.strftime("%Y-%m-%d")
     out["option_type"] = out.option_type.astype(str).str.upper().replace({"CALL": "CE", "PUT": "PE"})
     for name in ("strike", "open", "high", "low", "close", "volume", "open_interest", "spot", "underlying_price", "settlement_price", "bid", "ask", "india_vix"):
         out[name] = pd.to_numeric(out[name], errors="coerce")
@@ -424,3 +425,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
