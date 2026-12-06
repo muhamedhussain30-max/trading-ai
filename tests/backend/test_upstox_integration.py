@@ -36,8 +36,8 @@ class TestUpstoxIntegration:
         assert isinstance(client, UpstoxClient)
         # Check that it has the enhanced attributes
         assert hasattr(client, '_rate_limiter')
-        assert hasattr(client, '_instrument_cache')
-        assert hasattr(client, '_cache_expiry')
+        # Instrument lookup is delegated to the shared registry, not a per-client cache.
+        assert hasattr(client, 'get_instrument_key')
 
     def test_client_has_rate_limiter(self, client):
         """Test that the client has a rate limiter."""
@@ -190,3 +190,4 @@ class TestUpstoxIntegration:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
