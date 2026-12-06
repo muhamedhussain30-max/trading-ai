@@ -1,0 +1,153 @@
+market_calendar:
+  timezone: Asia/Kolkata
+  open: "09:15"
+  close: "15:30"
+  holidays:
+    - 2026-01-15
+    - 2026-01-26
+    - 2026-03-03
+    - 2026-03-26
+    - 2026-03-31
+    - 2026-04-03
+    - 2026-04-14
+    - 2026-05-01
+    - 2026-05-28
+    - 2026-06-26
+    - 2026-09-14
+    - 2026-10-02
+    - 2026-10-20
+    - 2026-11-10
+    - 2026-11-24
+    - 2026-12-25
+    - 2026-11-08
+freshness_limits_seconds:
+  upstox_rest:
+    1m: 180
+    3m: 360
+    5m: 600
+    10m: 1200
+    15m: 1800
+    30m: 3600
+    1h: 7200
+    4h: 28800
+    1d: 86400
+    1w: 604800
+  option_quote:
+    default: 120
+options_model:
+  underlyings: [NIFTY, BANKNIFTY, FINNIFTY, SENSEX]
+  pooled_underlyings: [NIFTY, BANKNIFTY, FINNIFTY]
+  default_timeframe: 1d
+  forward_candles: 5
+  strike_window: 10
+  max_abs_moneyness: 0.15
+  minimum_open_interest: 100
+  maximum_spread_pct: 8.0
+  expiry_weekdays:
+    NIFTY: 1
+    BANKNIFTY: 2
+    FINNIFTY: 1
+    SENSEX: 3
+  lot_sizes:
+    NIFTY: 75
+    BANKNIFTY: 30
+    FINNIFTY: 65
+    SENSEX: 20
+  strike_steps:
+    NIFTY: 50
+    BANKNIFTY: 100
+    FINNIFTY: 50
+    SENSEX: 100
+  bhavcopy_paths:
+    NSE: ../data/options/bhavcopy/nse
+    BSE: ../data/options/bhavcopy/bse
+  archive_root: ../data/options/archive
+  holidays:
+    - 2023-10-02
+    - 2023-10-24
+    - 2023-11-14
+    - 2023-11-27
+    - 2023-12-25
+    - 2024-01-26
+    - 2024-03-08
+    - 2024-03-25
+    - 2024-03-29
+    - 2024-04-11
+    - 2024-04-17
+    - 2024-05-01
+    - 2024-06-17
+    - 2024-07-17
+    - 2024-08-15
+    - 2024-10-02
+    - 2024-11-01
+    - 2024-11-15
+    - 2024-12-25
+    - 2025-02-26
+    - 2025-03-14
+    - 2025-03-31
+    - 2025-04-10
+    - 2025-04-14
+    - 2025-04-18
+    - 2025-05-01
+    - 2025-08-15
+    - 2025-08-27
+    - 2025-10-02
+    - 2025-10-21
+    - 2025-10-22
+    - 2025-11-05
+    - 2025-12-25
+    - 2026-01-26
+    - 2026-03-03
+    - 2026-03-26
+    - 2026-03-31
+    - 2026-04-03
+    - 2026-04-14
+    - 2026-05-01
+    - 2026-05-28
+    - 2026-06-26
+    - 2026-09-14
+    - 2026-10-02
+    - 2026-10-20
+  request_delay_seconds: 0.5
+  request_retries: 3
+  eod_slippage_pct: 0.5
+  default_india_vix: 15.0
+  download_urls:
+    NSE:
+      - "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{yyyymmdd}_F_0000.csv.zip"
+      - "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{yyyymmdd}_F_0000.csv.zip"
+      - "https://archives.nseindia.com/content/historical/DERIVATIVES/{year}/{month}/fo{dd}{month}{yyyy}bhav.csv.zip"
+      - "https://nsearchives.nseindia.com/content/historical/DERIVATIVES/{year}/{month}/fo{dd}{month}{yyyy}bhav.csv.zip"
+    BSE:
+      - "https://www.bseindia.com/download/BhavCopy/Derivative/BhavCopy_BSE_FO_0_0_0_{yyyymmdd}_F_0000.csv"
+  costs:
+    brokerage_per_order: 20.0
+    stt_sell_rate: 0.001
+    exchange_rate: 0.00053
+    gst_rate: 0.18
+    sebi_per_crore: 10.0
+    stamp_buy_rate: 0.00003
+paper_trading:
+  capital_min_inr: 1000
+  capital_max_inr: 10000000
+  strike_window: 3
+  min_dte: 2
+  min_volume: 1
+  min_oi: 100
+  max_spread_pct: 8
+  liquidity_score_max_volume: 100000
+  liquidity_score_max_oi: 100000
+  max_capital_per_trade_pct: 90
+  minimum_tick_size: 0.05
+  max_stale_seconds: 120
+  recheck_seconds: 30
+  slippage_ticks: 1
+  assumed_fill_slippage_ticks: 3
+  max_daily_loss_pct: 10
+  max_trades_per_day: 10
+  cooldown_seconds: 60
+  max_holding_minutes: 60
+  target_premium_pct: 20
+  stop_premium_pct: 15
+  square_off: "15:15"
+  block_expiry_day: true

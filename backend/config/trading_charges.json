@@ -1,0 +1,52 @@
+{
+  "effective_sets": [
+    {
+      "effective_from": "2026-03-01",
+      "sources": ["https://upstox.com/brokerage-charges/", "https://www.nseindia.com/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies", "https://nsearchives.nseindia.com/corporate/BSE_27092024184037_NSEintimation.pdf"],
+      "rates": {"NSE_OPTIONS": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_sell": {"value": "0.001", "verified": true}, "stt_exercise_intrinsic": {"value": "0.00125", "verified": true}, "exchange_transaction": {"value": "0.0003553", "verified": true}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00003", "verified": true}, "gst": {"value": "0.18", "verified": true}, "ipft": {"value": "0.000000001", "verified": true}}, "BSE_OPTIONS": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_sell": {"value": "0.001", "verified": true}, "stt_exercise_intrinsic": {"value": "0.00125", "verified": true}, "exchange_transaction": {"value": "0.000325", "verified": true}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00003", "verified": true}, "gst": {"value": "0.18", "verified": true}, "ipft": {"value": "0", "verified": false}}}
+    },
+    {
+      "effective_from": "2026-04-01",
+      "sources": [
+        "https://upstox.com/brokerage-charges/",
+        "https://www.nseindia.com/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies",
+        "https://nsearchives.nseindia.com/corporate/BSE_27092024184037_NSEintimation.pdf"
+      ],
+      "rates": {
+        "NSE_OPTIONS": {
+          "brokerage_per_order": {"value": "20", "verified": true},
+          "stt_sell": {"value": "0.0015", "verified": true},
+          "stt_exercise_intrinsic": {"value": "0.0015", "verified": true},
+          "exchange_transaction": {"value": "0.0003553", "verified": true},
+          "sebi_turnover": {"value": "0.000001", "verified": true},
+          "stamp_buy": {"value": "0.00003", "verified": true},
+          "gst": {"value": "0.18", "verified": true},
+          "ipft": {"value": "0.000000001", "verified": true}
+        },
+        "BSE_OPTIONS": {
+          "brokerage_per_order": {"value": "20", "verified": true},
+          "stt_sell": {"value": "0.0015", "verified": true},
+          "stt_exercise_intrinsic": {"value": "0.0015", "verified": true},
+          "exchange_transaction": {"value": "0.000325", "verified": true},
+          "sebi_turnover": {"value": "0.000001", "verified": true},
+          "stamp_buy": {"value": "0.00003", "verified": true},
+          "gst": {"value": "0.18", "verified": true},
+          "ipft": {"value": "0", "verified": false}
+        },
+        "NSE_EQUITY_INTRADAY": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_sell": {"value": "0.00025", "verified": true}, "exchange_transaction": {"value": "0.0000307", "verified": true}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00003", "verified": true}, "gst": {"value": "0.18", "verified": true}, "ipft": {"value": "0.0000001", "verified": true}},
+        "NSE_EQUITY_DELIVERY": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_buy": {"value": "0.001", "verified": true}, "stt_sell": {"value": "0.001", "verified": true}, "exchange_transaction": {"value": "0.0000307", "verified": true}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00015", "verified": true}, "gst": {"value": "0.18", "verified": true}, "dp_per_scrip_day": {"value": "20", "verified": true}, "ipft": {"value": "0.0000001", "verified": true}},
+        "NSE_FUTURES": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_sell": {"value": "0.0005", "verified": true}, "exchange_transaction": {"value": "0.0000183", "verified": true}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00002", "verified": true}, "gst": {"value": "0.18", "verified": true}, "ipft": {"value": "0.0000001", "verified": true}},
+        "BSE_FUTURES": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_sell": {"value": "0.0005", "verified": true}, "exchange_transaction": {"value": "0", "verified": false}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00002", "verified": true}, "gst": {"value": "0.18", "verified": true}, "ipft": {"value": "0", "verified": false}},
+        "BSE_EQUITY_INTRADAY": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_sell": {"value": "0.00025", "verified": true}, "exchange_transaction": {"value": "0", "verified": false}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00003", "verified": true}, "gst": {"value": "0.18", "verified": true}, "ipft": {"value": "0", "verified": false}},
+        "BSE_EQUITY_DELIVERY": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_buy": {"value": "0.001", "verified": true}, "stt_sell": {"value": "0.001", "verified": true}, "exchange_transaction": {"value": "0", "verified": false}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00015", "verified": true}, "gst": {"value": "0.18", "verified": true}, "dp_per_scrip_day": {"value": "20", "verified": true}, "ipft": {"value": "0", "verified": false}}
+      }
+    },
+    {
+      "effective_from": "2024-10-01",
+      "sources": ["https://upstox.com/brokerage-charges/", "https://www.nseindia.com/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies", "https://nsearchives.nseindia.com/corporate/BSE_27092024184037_NSEintimation.pdf"],
+      "rates": {"NSE_OPTIONS": {"brokerage_per_order": {"value": "20", "verified": true}, "stt_sell": {"value": "0.001", "verified": true}, "stt_exercise_intrinsic": {"value": "0.00125", "verified": true}, "exchange_transaction": {"value": "0.0003503", "verified": true}, "sebi_turnover": {"value": "0.000001", "verified": true}, "stamp_buy": {"value": "0.00003", "verified": true}, "gst": {"value": "0.18", "verified": true}, "ipft": {"value": "0.000000001", "verified": true}}}
+    }
+  ],
+  "gst_taxable": ["brokerage", "exchange_transaction", "dp", "ipft"],
+  "break_even_solver_tolerance": "0.00000001"
+}

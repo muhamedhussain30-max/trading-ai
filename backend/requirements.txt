@@ -1,0 +1,50 @@
+# Web Framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# SSE / Streaming
+sse-starlette==1.8.2
+
+# Database
+sqlalchemy[asyncio]==2.0.30
+aiosqlite==0.20.0
+alembic==1.13.1
+greenlet==3.0.3
+
+# Data & ML
+pandas==2.2.2
+pyarrow==16.1.0
+numpy==1.26.4
+xgboost==2.0.3
+scikit-learn==1.4.2
+joblib==1.4.2
+
+# HTTP Client
+httpx==0.27.0
+aiohttp==3.9.5
+websockets==12.0
+
+# Config & Validation
+pydantic==2.7.1
+pydantic-settings==2.2.1
+python-dotenv==1.0.1
+PyYAML==6.0.2
+
+# Technical Analysis
+ta==0.11.0
+
+# Date/Time
+pytz==2024.1
+
+# Groq AI
+groq==0.9.0
+
+# Utilities
+tenacity==8.3.0
+cachetools==5.3.3
+structlog==24.2.0
+
+# Testing
+pytest==8.2.1
+pytest-asyncio==0.23.7

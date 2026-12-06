@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+.pytest_cache/
+.runtime/
+.uv-cache/
+.task-venv/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment — NEVER commit secrets
+.env
+backend/.env
+*.env.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Models (trained files can be large)
+models/*.pkl
+models/*.joblib
+models/*_metrics.json
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+.npm/
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Data files
+/data/
+
+# Local diagnostic output
+/allimports_*.txt
+/err*.txt
+/imp_*.txt
+/out*.txt
+/pip_*.txt
+/tsc_*.txt
+/vite_*.txt
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Typing
+*.pyi

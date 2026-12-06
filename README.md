@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 4903)
-Total output lines: 537
-
 # AI Trading Analyzer — Indian Markets v1.1.0
 
 > **ANALYSIS ONLY — NO AUTOMATED TRADING**
@@ -150,7 +147,213 @@ trading-ai/
 |   |   |   +-- parser.py            # Data validation, DataQuality flags
 |   |   |
 |   |   +-- indicators/
-|   |   |   +-- technical.py         # calc_ema, calc_rsi, calc_macd, calc_adx, calc_a…1903 tokens truncated…dpoints
+|   |   |   +-- technical.py         # calc_ema, calc_rsi, calc_macd, calc_adx, calc_atr, BB...
+|   |   |   +-- features.py          # XGBoost feature engineering (23 features, no lookahead)
+|   |   |
+|   |   +-- models/
+|   |   |   +-- xgboost_model.py     # Model registry + predictor
+|   |   |   +-- training.py          # Offline training (time-series split)
+|   |   |   +-- prediction.py        # Live prediction wrapper
+|   |   |
+|   |   +-- regime/
+|   |   |   +-- detector.py          # Market regime classification (7 regimes)
+|   |   |
+|   |   +-- signals/
+|   |   |   +-- signal_engine.py     # BUY / SELL / HOLD / NO_TRADE pipeline
+|   |   |
+|   |   +-- ranking/
+|   |   |   +-- opportunity_ranker.py # Scanner + multi-TF analyser
+|   |   |
+|   |   +-- options/
+|   |   |   +-- analyzer.py          # Option chain (V2 chain format) + CE/PE scoring
+|   |   |
+|   |   +-- risk/
+|   |   |   +-- risk_manager.py      # Entry / SL / target calculation
+|   |   |
+|   |   +-- ai/
+|   |   |   +-- groq_analyzer.py     # Groq integration (fallback-safe)
+|   |   |
+|   |   +-- backtesting/
+|   |   |   +-- engine.py            # Walk-forward backtester (no lookahead)
+|   |   |
+|   |   +-- paper/
+|   |   |   +-- tracker.py           # Hypothetical trade tracker
+|   |   |
+|   |   +-- database/
+|   |   |   +-- database.py          # SQLAlchemy async engine (SQLite / PostgreSQL)
+|   |   |   +-- models.py            # ORM models
+|   |   |
+|   |   +-- routers/
+|   |       +-- market.py            # Market data + signal endpoints
+|   |       +-- options.py           # Options endpoints
+|   |       +-- paper.py             # Paper analysis endpoints
+|   |       +-- backtest.py          # Backtest endpoints
+|   |       +-- stream.py            # SSE streaming + /api/market/status  [v1.1]
+|   |
+|   +-- requirements.txt
+|   +-- .env.example
+|   +-- .env                         # Your credentials (gitignored)
+|
++-- frontend/
+|   +-- src/
+|       +-- charts/
+|       |   +-- LiveCandlestickChart.tsx   # TradingView LWC v4 — live OHLCV  [v1.1]
+|       |   +-- CandlestickChart.tsx       # Recharts fallback (legacy)
+|       |
+|       +-- components/
+|       |   +-- DataFreshnessBar.tsx       # LIVE / STALE status bar  [v1.1]
+|       |   +-- IndicatorPanels.tsx        # RSI / MACD / ADX / Volume / ATR  [v1.1]
+|       |   +-- IndicatorSummaryPanel.tsx  # Indicator value table  [v1.1]
+|       |   +-- AIAnalysisPanel.tsx
+|       |   +-- DataUnavailable.tsx
+|       |   +-- DisclaimerBanner.tsx
+|       |   +-- MarketOverview.tsx
+|       |   +-- OpportunityCard.tsx
+|       |   +-- RiskLevelsCard.tsx
+|       |   +-- ScoreBar.tsx
+|       |   +-- SearchBar.tsx
+|       |   +-- SignalBadge.tsx
+|       |
+|       +-- hooks/
+|       |   +-- useSSE.ts             # EventSource hook with reconnect  [v1.1]
+|       |   +-- useLivePrice.ts       # LTP + live candle + stale detection  [v1.1]
+|       |   +-- useApi.ts             # Generic REST fetch hook
+|       |
+|       +-- pages/
+|       |   +-- Analysis.tsx          # Full live analysis page  [updated v1.1]
+|       |   +-- Options.tsx           # Options with live chart  [updated v1.1]
+|       |   +-- Dashboard.tsx
+|       |   +-- Backtest.tsx
+|       |   +-- Paper.tsx
+|       |   +-- Settings.tsx
+|       |   +-- SignalHistory.tsx
+|       |
+|       +-- services/api.ts           # Axios client + 503 interceptor
+|       +-- types/index.ts            # TypeScript types
+|       +-- utils/format.ts           # Formatting helpers
+|
++-- models/                           # Trained .pkl files (gitignored)
++-- scripts/
+|   +-- train_model.py                # Offline XGBoost trainer
++-- tests/
+|   +-- backend/
+|       +-- test_indicators.py        # Indicator calculation tests
+|       +-- test_signal_engine.py     # Signal engine + regime tests
+|       +-- test_no_trading.py        # Security: no order endpoints
+|       +-- test_realtime.py          # Candle aggregation, freshness, consistency [v1.1]
+|   +-- run_all_tests.py              # Full endpoint + live integration suite
++-- start.bat                         # One-click launcher (Windows)
++-- README.md
+```
+
+---
+
+## Quick Start
+
+The fastest way to start is to double-click **`start.bat`**. It:
+
+1. Checks / creates the Python virtual environment
+2. Installs backend packages if missing
+3. Installs frontend packages (`npm install`) if `node_modules` is absent
+4. Opens the backend terminal on port 8000
+5. Opens the frontend terminal on port 5173
+6. Opens `http://localhost:5173` in your browser
+
+### Manual start
+
+**Backend:**
+```powershell
+cd C:\Trade\trading-ai\backend
+C:\Trade\trading-ai\venv\Scripts\activate
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+**Frontend:**
+```powershell
+cd C:\Trade\trading-ai\frontend
+npm install        # first time only
+npm run dev
+```
+
+---
+
+## Configuration
+
+### Environment variables
+
+Copy `backend/.env.example` to `backend/.env` and fill in your values:
+
+```env
+# Upstox Analytics / Data token (from developer.upstox.com)
+# The Analytics token works for all REST market data without OAuth.
+# WebSocket streaming requires a full OAuth access token (HTTP 410 with Analytics token).
+UPSTOX_ACCESS_TOKEN=your_analytics_token_here
+
+# Groq AI (from console.groq.com) — optional, core analysis works without it
+GROQ_API_KEY=your_groq_key_here
+GROQ_MODEL=openai/gpt-oss-120b
+
+# Database (SQLite by default; swap for PostgreSQL URL in production)
+DATABASE_URL=sqlite+aiosqlite:///./trading.db
+
+# Signal thresholds
+MIN_SIGNAL_CONFIDENCE=70
+MIN_OPPORTUNITY_SCORE=75
+MIN_RISK_REWARD=1.5
+```
+
+> `.env` is in `.gitignore`. Never commit it.
+
+### Upstox token types
+
+| Token type | REST data | WebSocket streaming |
+|---|---|---|
+| Analytics / Data token | Yes — LTP, OHLCV, option chain | No (HTTP 410) |
+| OAuth access token | Yes | Yes |
+
+The app works fully with the Analytics token. SSE streaming uses REST polling (~1 s interval), so there is no functional difference from the user's perspective during market hours.
+
+### Groq model
+
+The model `llama3-70b-8192` has been decommissioned. Set `GROQ_MODEL` in `.env` to one of the models available on your account. To list available models:
+
+```python
+from groq import Groq
+client = Groq(api_key="your_key")
+for m in client.models.list().data:
+    print(m.id)
+```
+
+---
+
+## API Endpoints
+
+All endpoints are **read-only** analysis. No order endpoints exist anywhere in the codebase.
+
+### Existing endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/health` | Health, version, upstox/groq status, data_source |
+| GET | `/api/market/overview` | Live index overview (NIFTY, BANKNIFTY, FINNIFTY) |
+| GET | `/api/search?q=` | Instrument autocomplete search |
+| GET | `/api/candles/{symbol}` | Historical OHLCV candles (daily / intraday) |
+| GET | `/api/indicators/{symbol}` | All technical indicators (live data) |
+| GET | `/api/regime/{symbol}` | Market regime classification |
+| GET | `/api/signal/{symbol}` | Full signal with optional AI explanation |
+| GET | `/api/opportunities` | Top-ranked opportunity scanner |
+| GET | `/api/mtf/{symbol}` | Multi-timeframe analysis |
+| GET | `/api/signals/history` | Persisted signal history |
+| GET | `/api/options/{symbol}/expiries` | Real expiry dates from Upstox |
+| GET | `/api/options/{symbol}/chain` | Live option chain (V2 format) |
+| GET | `/api/options/{symbol}/best` | Best CE and PE setups |
+| GET | `/api/options/analyze` | Single option contract analysis |
+| POST | `/api/paper` | Create hypothetical paper trade |
+| GET | `/api/paper` | List paper trades |
+| POST | `/api/backtest` | Run walk-forward backtest |
+| GET | `/api/backtest/{id}` | Retrieve saved backtest result |
+
+### New v1.1.0 endpoints
 
 | Method | Path | Description |
 |---|---|---|
@@ -331,4 +534,3 @@ No signal, score, or confidence metric is a guarantee of profit. Past analytical
 ---
 
 *Built with FastAPI · React · TradingView Lightweight Charts · XGBoost · Groq AI · Upstox Market Data*
-
